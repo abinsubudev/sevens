@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sevens: book a 7-a-side turf</title>
+    <meta name="description" content="Pick a slot, split the cost and set your line-up. A concept booking page for a 7-a-side football turf.">
+    <link rel="stylesheet" href="assets/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- header -->
+    <header class="site-header">
+        <div class="custom-container">
+            <div class="site-header-inner">
+                <a class="site-logo" href="#top"><span class="site-logo-mark">7</span>Sevens</a>
+                <nav class="site-nav" aria-label="Main">
+                    <a class="site-nav-link" href="#book">Book</a>
+                    <a class="site-nav-link" href="#match-day">Match day</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+
+        <!-- banner -->
+        <section class="banner">
+            <div class="custom-container">
+                <div class="banner-card" id="banner">
+                    <canvas class="banner-pitch" id="banner-pitch" aria-hidden="true"></canvas>
+                    <h1 class="banner-title">
+                        <span class="banner-line"><span class="banner-line-text">Get the pitch</span></span>
+                        <span class="banner-line"><span class="banner-line-text">before they do.</span></span>
+                    </h1>
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <p class="banner-text">Pick a slot, split the cost with your team and sort the line-up before anyone laces up.</p>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="banner-next">
+                                <div class="banner-next-info">
+                                    <p class="banner-next-label">Next evening slot</p>
+                                    <p class="banner-next-time" id="next-time"></p>
+                                    <p class="banner-next-day" id="next-day"></p>
+                                </div>
+                                <button class="btn-lime" type="button" id="next-take">Choose this slot</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- booking -->
+        <section class="book" id="book">
+            <div class="custom-container">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <h2 class="section-title">Pick your slot</h2>
+                        <div class="book-days" id="days" role="group" aria-label="Day"></div>
+                        <div class="book-part">
+                            <div class="book-part-head">
+                                <h3 class="book-part-title">Daylight</h3>
+                                <p class="book-part-price">₹1,000 an hour</p>
+                            </div>
+                            <div class="book-slots" id="slots-day"></div>
+                        </div>
+                        <div class="book-part">
+                            <div class="book-part-head">
+                                <h3 class="book-part-title">Under lights</h3>
+                                <p class="book-part-price">₹1,400 an hour</p>
+                            </div>
+                            <div class="book-slots" id="slots-night"></div>
+                        </div>
+                        <p class="book-help">Playing longer? Tap the next hour too. Crossed-out hours are taken or already gone.</p>
+                    </div>
+                    <div class="col-lg-4">
+                        <aside class="bill" id="bill" aria-label="Your booking">
+                            <div class="bill-form" id="bill-form">
+                                <h3 class="bill-title" id="bill-title" aria-live="polite"></h3>
+                                <p class="bill-when" id="bill-when"></p>
+                                <div class="bill-players">
+                                    <span class="bill-players-label" id="players-label">Players</span>
+                                    <div class="bill-stepper" role="group" aria-labelledby="players-label">
+                                        <button class="bill-step" type="button" id="players-less" aria-label="One player fewer">−</button>
+                                        <span class="bill-players-count" id="players-count" aria-live="polite"></span>
+                                        <button class="bill-step" type="button" id="players-more" aria-label="One player more">+</button>
+                                    </div>
+                                </div>
+                                <div class="bill-line">
+                                    <span>Total</span>
+                                    <span id="bill-total"></span>
+                                </div>
+                                <div class="bill-each">
+                                    <span class="bill-each-label">Each player pays</span>
+                                    <span class="bill-each-price" id="bill-each"></span>
+                                </div>
+                                <button class="btn-lime" type="button" id="bill-confirm">Book this slot</button>
+                            </div>
+                            <div class="bill-done" id="bill-done" hidden>
+                                <h3 class="bill-title" id="done-title" tabindex="-1">Slot saved</h3>
+                                <p class="bill-when" id="done-when"></p>
+                                <p class="bill-note">This is a demo, so no real turf is reserved.</p>
+                                <a class="btn-lime" id="done-share" target="_blank" rel="noopener">Tell the team on WhatsApp</a>
+                                <button class="btn-line" type="button" id="done-cancel">Cancel booking</button>
+                                <button class="btn-line" type="button" id="done-again">Book another slot</button>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- match day bento -->
+        <section class="match" id="match-day">
+            <div class="custom-container">
+                <h2 class="section-title">Sort out match day</h2>
+                <div class="bento">
+                    <div class="bento-row">
+                        <div class="bento-box bento-lineup">
+                            <div class="lineup-head">
+                                <h3 class="bento-title">Set the line-up</h3>
+                                <div class="lineup-shapes" id="shapes" role="group" aria-label="Formation"></div>
+                            </div>
+                            <div class="lineup-pitch" id="pitch">
+                                <span class="lineup-half"></span>
+                                <span class="lineup-circle"></span>
+                                <span class="lineup-area lineup-area-home"></span>
+                                <span class="lineup-area lineup-area-away"></span>
+                            </div>
+                            <div class="lineup-foot">
+                                <p class="lineup-help">Drag a number to move a player. Tap below it to add a name.</p>
+                                <div class="lineup-tools">
+                                    <div class="lineup-bibs" id="bibs" role="group" aria-label="Bib colour"></div>
+                                    <button class="lineup-save" type="button" id="lineup-save">Save as image</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bento-stack">
+                            <div class="bento-box bento-toss">
+                                <h3 class="bento-title">Call it</h3>
+                                <button class="toss-coin" type="button" id="toss" aria-label="Toss the coin">
+                                    <span class="toss-face" id="toss-face">Toss</span>
+                                </button>
+                                <p class="toss-result" id="toss-result" role="status">Tap the coin to toss.</p>
+                            </div>
+                            <div class="bento-box bento-rain">
+                                <h3 class="bento-title">Rained off?</h3>
+                                <p class="bento-text">It’s Kerala, it happens. Move your slot for free, right up to kick-off.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bento-row">
+                        <div class="bento-box bento-clock">
+                            <div class="clock-head">
+                                <h3 class="bento-title" id="clock-title" aria-live="polite">First half</h3>
+                                <div class="clock-lengths" id="clock-lengths" role="group" aria-label="Minutes each half"></div>
+                            </div>
+                            <p class="clock-time" id="clock-time" role="timer"></p>
+                            <div class="clock-track"><span class="clock-fill" id="clock-fill"></span></div>
+                            <div class="clock-buttons">
+                                <button class="btn-lime" type="button" id="clock-go">Kick off</button>
+                                <button class="btn-line" type="button" id="clock-reset">Start over</button>
+                            </div>
+                        </div>
+                        <div class="bento-box bento-kit">
+                            <svg class="kit-ball" viewBox="0 0 120 120" aria-hidden="true">
+                                <circle cx="60" cy="60" r="56"/>
+                                <path class="kit-ball-patch" d="m60 38 21 15-8 25H47l-8-25z"/>
+                                <path d="M60 38V5M81 53l31-12M73 78l20 27M47 78l-20 27M39 53 8 41"/>
+                            </svg>
+                            <div class="kit-text">
+                                <h3 class="bento-title">Bring turf shoes. We’ll bring the rest.</h3>
+                                <p class="bento-text">Ball and bibs are at the gate. Long studs tear the surface, so leave those at home.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- phones only: keeps the chosen slot in reach while the bill is off screen -->
+    <div class="pick-bar" id="pick-bar" hidden>
+        <div class="pick-bar-text">
+            <span class="pick-bar-time" id="pick-bar-time"></span>
+            <span class="pick-bar-price" id="pick-bar-price"></span>
+        </div>
+        <a class="pick-bar-link" href="#bill">Review</a>
+    </div>
+
+    <!-- footer -->
+    <footer class="site-footer">
+        <div class="custom-container">
+            <div class="site-footer-inner">
+                <a class="site-logo" href="#top"><span class="site-logo-mark">7</span>Sevens</a>
+                <p class="site-footer-text">A concept project by <a class="site-footer-link" href="https://abinsubudev.github.io">Abin Subu</a>. The turf, prices and slots are made up.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="banner.js"></script>
+</body>
+</html>

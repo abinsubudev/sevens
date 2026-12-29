@@ -1,0 +1,1271 @@
+/* fonts: Inter Tight (headings and body) */
+@font-face {
+    font-family: 'Inter Tight';
+    src: url('assets/fonts/inter-tight-latin-wght-normal.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* latin-ext carries the rupee sign */
+@font-face {
+    font-family: 'Inter Tight';
+    src: url('assets/fonts/inter-tight-latin-ext-wght-normal.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+20A0-20C0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #F4F4F4;
+    color: #0C0C0C;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:focus-visible {
+    outline: 3px solid #0C0C0C;
+    outline-offset: 3px;
+}
+
+.custom-container {
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.section-title {
+    margin-bottom: 32px;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -1px;
+}
+
+/* buttons starts */
+
+.btn-lime,
+.btn-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 54px;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color .3s ease, color .3s ease;
+}
+
+.btn-lime {
+    background: #BFF133;
+    color: #0C0C0C;
+}
+
+.btn-lime:hover {
+    background: #E5F9AB;
+    color: #0C0C0C;
+}
+
+.btn-lime:disabled {
+    background: #2D2D2D;
+    color: #B5B5B5;
+}
+
+.btn-line {
+    border: 1px solid #5F5F5F;
+    background: transparent;
+    color: #ffffff;
+}
+
+.btn-line:hover {
+    background: #2D2D2D;
+}
+
+/* buttons ends */
+
+/* header starts */
+
+.site-header {
+    padding: 20px 0;
+}
+
+.site-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.site-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #0C0C0C;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -.8px;
+    text-decoration: none;
+}
+
+.site-logo-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #0C0C0C;
+    color: #BFF133;
+    font-size: 21px;
+    letter-spacing: 0;
+}
+
+.site-nav {
+    display: flex;
+    gap: 32px;
+}
+
+.site-nav-link {
+    padding: 10px 0;
+    color: #0C0C0C;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.site-nav-link:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+
+/* header ends */
+
+/* banner starts */
+
+.banner-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 700px;
+    padding: 48px;
+    border-radius: 32px;
+    background: #BFF133;
+    overflow: hidden;
+}
+
+.banner-card .row {
+    align-items: flex-end;
+}
+
+/* players and ball, drawn in banner.js */
+.banner-pitch {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.banner-title,
+.banner-text,
+.banner-next {
+    position: relative;
+}
+
+.banner-title {
+    margin-left: -8px;
+    font-size: 168px;
+    font-weight: 700;
+    line-height: .92;
+    letter-spacing: -6px;
+    word-spacing: 10px;
+}
+
+/* each line rises inside its own mask; the padding leaves room for p and y */
+.banner-line {
+    display: block;
+    margin-bottom: -28px;
+    padding-bottom: 28px;
+    overflow: hidden;
+}
+
+.banner-line-text {
+    display: block;
+    animation: lineRise .9s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.banner-line:last-child .banner-line-text {
+    animation-delay: .1s;
+}
+
+@keyframes lineRise {
+    from {
+        transform: translateY(115%);
+    }
+}
+
+.banner-text {
+    max-width: 440px;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.banner-next {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    max-width: 520px;
+    margin-left: auto;
+    padding: 28px;
+    border-radius: 24px;
+    background: #0C0C0C;
+    color: #ffffff;
+}
+
+.banner-next .btn-lime {
+    width: auto;
+}
+
+.banner-next-label {
+    color: #E5F9AB;
+}
+
+.banner-next-time {
+    margin: 6px 0 8px;
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -1px;
+}
+
+/* banner ends */
+
+/* booking starts */
+
+.book {
+    padding: 110px 0;
+}
+
+.book-days {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 36px;
+}
+
+.book-day {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 8px 12px;
+    border: 0;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #0C0C0C;
+    transition: background-color .3s ease;
+}
+
+.book-day:hover {
+    background: #E5F9AB;
+}
+
+.book-day[aria-pressed="true"] {
+    background: #0C0C0C;
+    color: #BFF133;
+}
+
+.book-day-name {
+    font-size: 15px;
+}
+
+.book-day-number {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.5px;
+}
+
+.book-part {
+    margin-bottom: 30px;
+}
+
+.book-part-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.book-part-title {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -.5px;
+}
+
+.book-part-price,
+.book-help {
+    color: #5F5F5F;
+}
+
+.book-slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.book-slot {
+    min-width: 104px;
+    min-height: 50px;
+    padding: 10px 18px;
+    border: 1px solid #C9C9C9;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #0C0C0C;
+    font-weight: 500;
+    transition: background-color .3s ease, border-color .3s ease;
+}
+
+.book-slot:hover {
+    border-color: #0C0C0C;
+    background: #E5F9AB;
+}
+
+.book-slot[aria-pressed="true"] {
+    border-color: #0C0C0C;
+    background: #BFF133;
+    font-weight: 700;
+}
+
+.book-slot:disabled {
+    border-color: transparent;
+    background: #E9E9E9;
+    color: #6B6B6B;
+    text-decoration: line-through;
+}
+
+.book-slot.is-mine:disabled {
+    background: #E5F9AB;
+    color: #0C0C0C;
+    text-decoration: none;
+}
+
+/* the bill: follows along while slots are being picked */
+.bill {
+    position: sticky;
+    top: 24px;
+    margin-left: 20px;
+    padding: 32px;
+    border-radius: 24px;
+    background: #0C0C0C;
+    color: #ffffff;
+}
+
+.bill :focus-visible,
+.banner-next :focus-visible {
+    outline-color: #ffffff;
+}
+
+.bill-title {
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -.6px;
+}
+
+.bill-title:focus-visible {
+    outline: none;
+}
+
+.bill-when {
+    margin-top: 8px;
+    color: #E5F9AB;
+}
+
+.bill-players {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 28px;
+    padding: 18px 0;
+    border-top: 1px solid #2D2D2D;
+}
+
+.bill-stepper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.bill-step {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: #2D2D2D;
+    color: #ffffff;
+    font-size: 22px;
+    line-height: 1;
+    transition: background-color .3s ease;
+}
+
+.bill-step:hover {
+    background: #5F5F5F;
+}
+
+.bill-step:disabled {
+    opacity: .4;
+}
+
+.bill-players-count {
+    width: 40px;
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.bill-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 0;
+    border-top: 1px solid #2D2D2D;
+}
+
+.bill-each {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 26px;
+    padding-top: 18px;
+    border-top: 1px solid #2D2D2D;
+}
+
+.bill-each-price {
+    color: #BFF133;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -2px;
+}
+
+.bill-note {
+    margin: 20px 0 26px;
+}
+
+.bill-done .btn-line {
+    margin-top: 10px;
+}
+
+/* booking ends */
+
+/* match day bento starts */
+
+.match {
+    padding-bottom: 110px;
+}
+
+.bento {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.bento-row {
+    display: flex;
+    gap: 20px;
+}
+
+.bento-stack {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.bento-box {
+    padding: 32px;
+    border-radius: 24px;
+}
+
+.bento-title {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.5px;
+}
+
+.bento-text {
+    max-width: 400px;
+    margin-top: 10px;
+}
+
+/* line-up */
+.bento-lineup {
+    flex: 2 1 0;
+    min-width: 0;
+    background: #0C0C0C;
+    color: #ffffff;
+}
+
+.bento-lineup :focus-visible {
+    outline-color: #ffffff;
+}
+
+.lineup-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.lineup-shapes {
+    display: flex;
+    gap: 6px;
+}
+
+.lineup-shape {
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 12px;
+    background: #2D2D2D;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.lineup-shape:hover {
+    background: #5F5F5F;
+}
+
+.lineup-shape[aria-pressed="true"] {
+    background: #BFF133;
+    color: #0C0C0C;
+}
+
+.lineup-pitch {
+    position: relative;
+    height: 440px;
+    border: 2px solid #5F5F5F;
+    border-radius: 16px;
+    background: #2D2D2D;
+    overflow: hidden;
+}
+
+.lineup-half {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2px;
+    height: 100%;
+    background: #5F5F5F;
+}
+
+.lineup-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 130px;
+    height: 130px;
+    border: 2px solid #5F5F5F;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.lineup-area {
+    position: absolute;
+    top: 50%;
+    width: 90px;
+    height: 210px;
+    border: 2px solid #5F5F5F;
+    transform: translateY(-50%);
+}
+
+.lineup-area-home {
+    left: -2px;
+}
+
+.lineup-area-away {
+    right: -2px;
+}
+
+.lineup-player {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translate(-50%, -50%);
+}
+
+.lineup-shirt {
+    width: 46px;
+    height: 46px;
+    border: 0;
+    border-radius: 50%;
+    background: #BFF133;
+    color: #0C0C0C;
+    font-size: 19px;
+    font-weight: 700;
+    cursor: grab;
+    touch-action: none;
+}
+
+.lineup-shirt:active {
+    cursor: grabbing;
+}
+
+/* 16px stops iPhone Safari zooming in on focus */
+.lineup-name {
+    width: 96px;
+    margin-top: 2px;
+    padding: 2px 4px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #ffffff;
+    font-size: 16px;
+    text-align: center;
+}
+
+.lineup-name:hover,
+.lineup-name:focus {
+    background: #0C0C0C;
+}
+
+.lineup-name::placeholder {
+    color: #C9C9C9;
+    opacity: 1;
+}
+
+.lineup-pitch[data-bib="White"] .lineup-shirt {
+    background: #ffffff;
+}
+
+.lineup-pitch[data-bib="Black"] .lineup-shirt {
+    background: #0C0C0C;
+    color: #ffffff;
+}
+
+.lineup-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.lineup-help {
+    color: #C9C9C9;
+}
+
+.lineup-tools {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 20px;
+}
+
+.lineup-bibs {
+    display: flex;
+    gap: 10px;
+}
+
+.lineup-bib {
+    width: 36px;
+    height: 36px;
+    border: 2px solid #5F5F5F;
+    border-radius: 50%;
+}
+
+.lineup-bib[aria-pressed="true"] {
+    box-shadow: 0 0 0 3px #0C0C0C, 0 0 0 5px #BFF133;
+}
+
+.lineup-save {
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 0;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #0C0C0C;
+    font-weight: 600;
+    transition: background-color .3s ease;
+}
+
+.lineup-save:hover {
+    background: #E5F9AB;
+}
+
+/* coin toss */
+.bento-toss {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #BFF133;
+}
+
+.bento-toss .bento-title {
+    align-self: flex-start;
+}
+
+.toss-coin {
+    width: 150px;
+    height: 150px;
+    border: 8px double #BFF133;
+    border-radius: 50%;
+    background: #0C0C0C;
+    color: #BFF133;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -.8px;
+}
+
+.toss-coin.is-spinning {
+    animation: coinSpin .9s cubic-bezier(.3, 0, .3, 1);
+}
+
+@keyframes coinSpin {
+    50% {
+        transform: translateY(-40px) rotateX(900deg);
+    }
+
+    100% {
+        transform: translateY(0) rotateX(1800deg);
+    }
+}
+
+.toss-result {
+    font-weight: 500;
+}
+
+/* slanting rain down the right side */
+.bento-rain {
+    padding-right: 120px;
+    background: repeating-linear-gradient(105deg, transparent 0 16px, #BFF133 16px 20px) no-repeat right center / 90px 100%, #E5F9AB;
+}
+
+/* match clock */
+.bento-clock {
+    flex: 1 1 0;
+    min-width: 0;
+    background: #2D2D2D;
+    color: #ffffff;
+}
+
+.bento-clock :focus-visible {
+    outline-color: #ffffff;
+}
+
+.clock-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.clock-lengths {
+    display: flex;
+    gap: 6px;
+}
+
+.clock-length {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 12px;
+    background: #0C0C0C;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.clock-length:hover {
+    background: #5F5F5F;
+}
+
+.clock-length[aria-pressed="true"] {
+    background: #E5F9AB;
+    color: #0C0C0C;
+}
+
+.clock-time {
+    margin: 24px 0 20px;
+    color: #BFF133;
+    font-size: 150px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: -5px;
+}
+
+.clock-track {
+    height: 8px;
+    border-radius: 4px;
+    background: #0C0C0C;
+    overflow: hidden;
+}
+
+.clock-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: #BFF133;
+}
+
+.clock-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.clock-buttons .btn-line:hover {
+    background: #0C0C0C;
+}
+
+/* kit */
+.bento-kit {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 30px;
+    background: #ffffff;
+}
+
+.bento-kit .bento-title {
+    max-width: 380px;
+    font-size: 40px;
+    line-height: 1.05;
+}
+
+.kit-ball {
+    align-self: flex-end;
+    width: 150px;
+    height: 150px;
+    fill: #E5F9AB;
+    stroke: #0C0C0C;
+    stroke-linejoin: round;
+    stroke-width: 3px;
+    transition: transform .8s cubic-bezier(.2, .8, .2, 1);
+}
+
+.kit-ball-patch {
+    fill: #0C0C0C;
+}
+
+.bento-kit:hover .kit-ball {
+    transform: translateX(-60px) rotate(-150deg);
+}
+
+/* match day bento ends */
+
+/* phone booking bar starts: only shown in the phone styles */
+
+.pick-bar {
+    display: none;
+}
+
+/* phone booking bar ends */
+
+/* footer starts */
+
+.site-footer {
+    padding: 32px 0;
+    border-top: 1px solid #DADADA;
+}
+
+.site-footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.site-footer-text {
+    color: #5F5F5F;
+}
+
+.site-footer-link {
+    color: #0C0C0C;
+}
+
+/* footer ends */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .toss-coin.is-spinning,
+    .banner-line-text {
+        animation: none;
+    }
+
+    .kit-ball {
+        transition: none;
+    }
+}
+
+@media only screen and (min-width: 992px) and (max-width: 1199.98px) {
+
+    /* banner */
+    .banner-card {
+        min-height: 600px;
+    }
+
+    .banner-title {
+        font-size: 126px;
+        letter-spacing: -4px;
+    }
+
+    /* booking */
+    .bill {
+        margin-left: 0;
+        padding: 26px;
+    }
+
+    /* match day bento */
+    .lineup-name {
+        width: 80px;
+    }
+
+    .lineup-foot {
+        flex-wrap: wrap;
+    }
+
+    .bento-rain {
+        padding-right: 100px;
+        background-size: 70px 100%, auto;
+    }
+
+    .clock-time {
+        font-size: 120px;
+    }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 991.98px) {
+
+    .section-title {
+        font-size: 44px;
+    }
+
+    /* banner */
+    .banner-card {
+        min-height: 640px;
+        padding: 36px;
+    }
+
+    .banner-title {
+        font-size: 98px;
+        letter-spacing: -3px;
+    }
+
+    .banner-next {
+        max-width: none;
+        margin-top: 28px;
+    }
+
+    /* booking */
+    .book {
+        padding: 80px 0;
+    }
+
+    .bill {
+        position: static;
+        margin: 30px 0 0;
+    }
+
+    /* match day bento */
+    .match {
+        padding-bottom: 80px;
+    }
+
+    .bento-row {
+        flex-wrap: wrap;
+    }
+
+    .bento-lineup,
+    .bento-stack {
+        flex: 0 0 100%;
+    }
+
+    .bento-stack {
+        flex-direction: row;
+    }
+
+    .bento-toss,
+    .bento-rain {
+        flex: 1 1 0;
+    }
+
+    .lineup-foot {
+        flex-wrap: wrap;
+    }
+
+    .bento-clock,
+    .bento-kit {
+        flex: 0 0 100%;
+    }
+
+    .bento-kit {
+        flex-direction: row-reverse;
+        align-items: center;
+    }
+}
+
+@media only screen and (max-width: 767.98px) {
+
+    body {
+        font-size: 16px;
+    }
+
+    .custom-container {
+        padding: 0 16px;
+    }
+
+    .section-title {
+        margin-bottom: 24px;
+        font-size: 38px;
+        letter-spacing: -.8px;
+    }
+
+    /* header */
+    .site-header {
+        padding: 12px 0;
+    }
+
+    .site-nav {
+        gap: 20px;
+    }
+
+    /* banner */
+    .banner-card {
+        min-height: 620px;
+        padding: 28px 16px 16px;
+        border-radius: 24px;
+    }
+
+    .banner-title {
+        margin-left: 0;
+        font-size: 45px;
+        letter-spacing: -1.6px;
+        word-spacing: 1px;
+    }
+
+    .banner-line {
+        margin-bottom: -12px;
+        padding-bottom: 12px;
+    }
+
+    .banner-text {
+        padding: 0 4px;
+        font-size: 18px;
+    }
+
+    .banner-next {
+        flex-direction: column;
+        align-items: stretch;
+        margin-top: 20px;
+        padding: 20px;
+        border-radius: 18px;
+    }
+
+    .banner-next .btn-lime {
+        width: 100%;
+    }
+
+    /* booking */
+    .book {
+        padding: 64px 0;
+    }
+
+    /* the days scroll sideways, out to the edge of the screen */
+    .book-days {
+        gap: 8px;
+        margin: 0 -16px 28px;
+        padding: 4px 16px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .book-day {
+        flex: 0 0 68px;
+    }
+
+    .book-slots {
+        gap: 8px;
+    }
+
+    .book-slot {
+        flex: 1 0 28%;
+        min-width: 0;
+        padding: 10px 6px;
+    }
+
+    .bill {
+        position: static;
+        margin: 28px 0 0;
+        padding: 24px 20px;
+    }
+
+    /* match day bento */
+    .match {
+        padding-bottom: 64px;
+    }
+
+    .bento,
+    .bento-row,
+    .bento-stack {
+        gap: 12px;
+    }
+
+    .bento-row {
+        flex-direction: column;
+    }
+
+    .bento-lineup,
+    .bento-stack,
+    .bento-clock,
+    .bento-kit {
+        flex: none;
+    }
+
+    .bento-box {
+        padding: 24px 20px;
+        border-radius: 20px;
+    }
+
+    .lineup-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* the pitch stands up: goals at the top and bottom */
+    .lineup-pitch {
+        height: 520px;
+    }
+
+    .lineup-half {
+        top: 50%;
+        left: 0;
+        width: 100%;
+        height: 2px;
+    }
+
+    .lineup-area {
+        left: 50%;
+        width: 170px;
+        height: 74px;
+        transform: translateX(-50%);
+    }
+
+    .lineup-area-home {
+        top: auto;
+        bottom: -2px;
+    }
+
+    .lineup-area-away {
+        top: -2px;
+        right: auto;
+    }
+
+    .lineup-name {
+        width: 88px;
+    }
+
+    .lineup-foot,
+    .clock-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .bento-rain {
+        padding-right: 90px;
+        background-size: 60px 100%, auto;
+    }
+
+    .clock-time {
+        font-size: 104px;
+        letter-spacing: -3px;
+    }
+
+    .bento-kit .bento-title {
+        font-size: 32px;
+    }
+
+    .kit-ball {
+        width: 110px;
+        height: 110px;
+    }
+
+    /* booking bar */
+    .pick-bar {
+        position: fixed;
+        right: 12px;
+        bottom: 12px;
+        left: 12px;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 12px 12px 20px;
+        border-radius: 18px;
+        background: #0C0C0C;
+        color: #ffffff;
+        box-shadow: 0 8px 24px rgb(12 12 12 / 30%);
+    }
+
+    .pick-bar-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.3;
+    }
+
+    .pick-bar-time {
+        font-weight: 600;
+    }
+
+    .pick-bar-price {
+        color: #E5F9AB;
+    }
+
+    .pick-bar-link {
+        padding: 12px 22px;
+        border-radius: 12px;
+        background: #BFF133;
+        color: #0C0C0C;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    /* footer */
+    .site-footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
